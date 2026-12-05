@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Pulso Running</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: energía de pista, cálida y sin competencia — premia la constancia
+   IDEA: una pista de atletismo: cada paso del circuito profe → alumno → profe es un andarivel recorrido
+   PICTURE: pista animada a pantalla completa; luego dos celulares vivos conectados, con un corredor que avanza en la guía
+   COLOUR and TYPE: fondo #171719, paneles #222226, violeta #8b5cf6/#6d28d9, amarillo #f4d638; Barlow Condensed + DM Sans
+   LAYOUT: intro inmersiva; demo con guía de 5 pasos a la izquierda y los dos celulares a la derecha */
+:root{color-scheme:dark;--bg:#171719;--panel:#222226;--panel2:#2a2a30;--ink:#f6f4f0;--soft:#a6a4ad;--line:rgba(255,255,255,.1);--vio:#8b5cf6;--vio2:#6d28d9;--yel:#f4d638;--grn:#51c68b;--red:#ff6b70}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.dsp{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.01em}
+button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{position:relative;min-height:100vh;display:grid;align-items:end;padding:clamp(24px,5vw,64px);overflow:hidden}
+.intro svg.track{position:absolute;inset:0;width:100%;height:100%}
+.lane{fill:none;stroke:#2c2b33;stroke-width:2}
+.lane.hot{stroke:url(#gv);stroke-width:4;stroke-dasharray:60 1400;animation:run 6s linear infinite}
+.lane.hot.b{animation-duration:8s;animation-delay:-3s;stroke-dasharray:30 1400}
+@keyframes run{to{stroke-dashoffset:-1460}}
+.intro .txt{position:relative;max-width:760px}
+.logo{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:14px;background:var(--vio);color:#171719;font:800 30px "Barlow Condensed";box-shadow:4px 4px 0 var(--yel);margin-bottom:22px}
+.intro h1{font-size:clamp(56px,11vw,132px)}.intro h1 span{color:var(--vio)}
+.intro p{font-size:clamp(17px,1.8vw,20px);color:#d6d4dc;max-width:52ch;margin:18px 0 26px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;border:0;background:var(--yel);color:#171719;font-weight:700;text-decoration:none}
+.tag{font-size:13px;color:var(--soft)}
+</style>
+<section class="intro">
+  <svg class="track" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="gv" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/><stop offset="1" stop-color="#f4d638"/></linearGradient></defs>
+    <g id="lanes"></g>
+  </svg>
+  <div class="txt">
+    <div class="logo">PR</div>
+    <p class="tag">Caso real · nombre reservado · datos ficticios</p>
+    <h1>Pulso <span>Running</span> Club</h1>
+    <p>Lo que el alumno carga después de entrenar se convierte, en segundos, en alertas y gráficos para su profe. Probalo: vas a ser las dos personas.</p>
+    <a class="go" href="#demo">Empezar la demo ↓</a>
+  </div>
+</section>
+
+<style>
+.demo{padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px);max-width:1280px;margin:0 auto}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
+.dhead h2{font-size:clamp(38px,5vw,60px)}
+.reset{background:none;border:1px solid var(--line);color:var(--soft);border-radius:12px;min-height:44px;padding:0 16px}
+.rail{position:relative;height:10px;background:#2c2b33;border-radius:99px;margin:28px 8px 40px}
+.rail .fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--vio),var(--yel));border-radius:99px;transition:width .6s}
+.rail .mk{position:absolute;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--bg);border:3px solid #45434d;transition:.3s}
+.rail .mk.on{border-color:var(--yel);background:var(--yel)}
+.rail .runner{position:absolute;top:-30px;width:22px;height:22px;margin-left:-11px;transition:left .6s}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:clamp(18px,3vw,40px);align-items:start}
+.steps{display:grid;gap:10px;position:sticky;top:20px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;opacity:.45;transition:.3s}
+.step.on{opacity:1;border-color:var(--vio);box-shadow:0 0 0 1px var(--vio)}.step.done{opacity:.8}
+.step b{font:700 22px "Barlow Condensed";text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.step b i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#33313a;font-size:15px}
+.step.on b i{background:var(--vio);color:#171719}.step.done b i{background:var(--grn);color:#171719}
+.step p{margin:6px 0 0;font-size:14px;color:#cfcdd5}
+.who{font-size:12px;color:var(--yel);font-weight:700;margin-top:6px}
+.tabs{display:none;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--soft);font-weight:700}
+.tabs button.on{background:var(--vio);color:#171719;border-color:var(--vio)}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px)}
+.phone{background:#0d0d0f;border-radius:36px;padding:10px;box-shadow:0 30px 70px -30px #000;transition:opacity .4s,transform .4s}
+.phone.dim{opacity:.4;transform:scale(.97)}
+.plabel{text-align:center;font:700 20px "Barlow Condensed";text-transform:uppercase;margin-bottom:10px;color:var(--soft)}.phone.act+.x,.plabel.act{color:var(--yel)}
+.scr{background:var(--bg);border-radius:28px;height:640px;overflow-y:auto;padding:16px 14px 20px;font-size:14px;scrollbar-width:thin}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.steps{position:static}.step:not(.on){display:none}.tabs{display:flex}.phones{grid-template-columns:1fr}.phonewrap:not(.act){display:none}.plabel{display:none}.scr{height:600px}.phone{max-width:400px;margin:0 auto}}
+</style>
+<section class="demo" id="demo">
+  <div class="dhead"><div><p class="tag">Demo jugable · datos de ejemplo, no se guarda nada</p><h2>Un día en el equipo</h2></div><button class="reset" id="reset">Reiniciar demo</button></div>
+  <div class="rail" id="rail"><div class="fill" id="fill"></div>
+    <svg class="runner" id="runner" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4" r="2.6" fill="#f4d638"/><path d="M13 8l-4 3 2 3-3 5M13 8l2 5 4 1M11 14l4 2 1 5" fill="none" stroke="#f4d638" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="grid">
+    <div class="steps" id="steps"></div>
+    <div>
+      <div class="tabs" role="tablist"><button data-tab="profe">Profe</button><button data-tab="alumno">Alumno</button></div>
+      <div class="phones">
+        <div class="phonewrap" id="wp"><div class="plabel" id="lp">Profe · Lorena</div><div class="phone" id="pp"><div class="scr" id="sp"></div></div></div>
+        <div class="phonewrap" id="wa"><div class="plabel" id="la">Alumno · Martín</div><div class="phone" id="pa"><div class="scr" id="sa"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* componentes de la app */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mini{width:32px;height:32px;border-radius:9px;background:var(--vio);color:#171719;font:800 17px "Barlow Condensed";display:grid;place-items:center;box-shadow:2px 2px 0 var(--yel)}
+.h{font:700 26px "Barlow Condensed";text-transform:uppercase;margin:4px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:10px}
+.card.v{background:linear-gradient(135deg,var(--vio),var(--vio2));border:0}
+.lbl{font-size:11px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.card.v .lbl{color:#e4dcff}
+.big{font:800 30px "Barlow Condensed"}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ses{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ses:last-child{border:0}.ses small{display:block;color:var(--soft);font-size:12px}
+.btn{border:0;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;background:var(--vio);color:#171719}
+.btn.y{background:var(--yel)}.btn.full{width:100%;min-height:50px}
+.btn.pulse{animation:pl 1.6s infinite}@keyframes pl{50%{box-shadow:0 0 0 7px rgba(244,214,56,.25)}}
+.ok{color:var(--grn);font-weight:700;font-size:13px}.nx{color:var(--soft);font-size:13px}
+.bar{height:7px;border-radius:99px;background:#393940;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--vio),var(--yel))}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.zones div{background:var(--panel2);border-radius:10px;padding:8px}.zones b{display:block;font:700 16px "Barlow Condensed"}
+.f{display:grid;gap:5px;margin:10px 0}.f label{font-size:12px;font-weight:700;color:#d8d6dc}
+.f input,.f select{min-height:44px;border-radius:11px;border:1px solid #414148;background:#202024;color:var(--ink);padding:0 12px;font-size:16px}
+.f input[type=range]{min-height:auto;padding:0;accent-color:var(--vio)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid #4a4850;background:#242429;color:#d9d7df;border-radius:99px;padding:7px 12px;min-height:38px;font-size:13px;font-weight:700}.chip.on{background:var(--vio);border-color:var(--vio);color:#171719}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:8px}.live div{background:var(--panel2);border-radius:12px;padding:10px;text-align:center}.live b{display:block;font:800 24px "Barlow Condensed";color:var(--yel)}
+.emo{color:var(--yel);font-weight:700;font-size:13px}
+.err{color:var(--red);font-size:13px;font-weight:700}
+.pin{display:flex;gap:8px}.pin span{flex:1;height:50px;border-radius:12px;border:1px solid #4b4851;background:#222226;display:grid;place-items:center;font:800 22px "Barlow Condensed"}
+.badge{display:inline-block;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:700;margin:2px 3px 0 0;background:#203c31;color:#85e6b2}
+.badge.r{background:#3d2326;color:#ff9ea1}.badge.w{background:#443b20;color:var(--yel)}
+.stu{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.stu:last-child{border:0}
+.av{width:36px;height:36px;border-radius:50%;background:#3a2f55;color:#c9b8ff;font-weight:700;display:grid;place-items:center;flex:none}
+.stu.new{animation:fl 1.6s 2}@keyframes fl{50%{background:rgba(139,92,246,.18)}}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.kp div{background:var(--panel);border-radius:12px;padding:9px}.kp b{display:block;font:800 22px "Barlow Condensed"}.kp small{font-size:10px;color:var(--soft)}
+.chart{height:130px;position:relative}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.toast{position:sticky;bottom:6px;margin-top:10px;background:var(--ink);color:#171719;border-radius:99px;padding:9px 14px;font-weight:700;font-size:13px;text-align:center}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* pista de la intro */
+$('#lanes').innerHTML=[0,1,2,3,4,5,6].map(i=>{const r=230+i*46;return `<ellipse class="lane" cx="980" cy="430" rx="${r+260}" ry="${r}"/>`}).join('')
+ +`<ellipse class="lane hot" cx="980" cy="430" rx="${230+3*46+260}" ry="${230+3*46}"/><ellipse class="lane hot b" cx="980" cy="430" rx="${230+5*46+260}" ry="${230+5*46}"/>`;
+
+/* ---------- datos y reglas ---------- */
+const MARCA={km:10,min:48+40/60},OBJ={km:21.0975,min:105};
+const riegel=(t,d1,d2)=>t*Math.pow(d2/d1,1.06);
+const fmt=m=>{const s=Math.round(m*60),h=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return (h?h+':'+String(mm).padStart(2,'0'):mm)+':'+String(ss).padStart(2,'0')};
+const pace=m=>{const s=Math.round(m*60);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const p5=riegel(MARCA.min,MARCA.km,5)/5;
+const ZONES=[['Z1 · Suave',1.28,1.38],['Z2 · Fondo',1.14,1.22],['Z3 · Tempo',1.04,1.08],['Z4 · Pasadas',.97,1.01]];
+const parseT=t=>{const p=String(t).trim().split(':').map(Number);if(p.some(isNaN)||!p.length)return NaN;return p.length==3?p[0]*60+p[1]+p[2]/60:p.length==2?p[0]+p[1]/60:p[0]};
+const RPE=['','Paseo','Paseo','Cómodo','Cómodo','Exigente','Exigente','Duro','Duro','Imparable','Al límite'];
+const HIST=[ // Martín: entrenos previos (semana pasada + lunes)
+ {f:'16/11',t:'Fondo',km:8,min:46,rpe:4,d:0},{f:'18/11',t:'Pasadas',km:7,min:36,rpe:8,d:1},{f:'21/11',t:'Fondo Largo',km:13,min:80,rpe:5,d:2},{f:'23/11',t:'Fondo',km:8,min:46,rpe:4,d:0}];
+const OTROS=[
+ {n:'Valeria Ibarra',c:'PR002',b:[['r','Dolor alto'],['w','Apto vence pronto']]},
+ {n:'Nicolás Ferrer',c:'PR003',b:[['r','Apto vencido'],['w','Molestia']]},
+ {n:'Camila Rey',c:'PR004',b:[['w','Sin apto']]}];
+const STEPS=[
+ ['Armá el plan','La profe agrega las pasadas del miércoles. Cada alumno va a ver solo las repeticiones de su nivel.','profe'],
+ ['Entrá como alumno','Martín entra con su código y PIN. La sesión nueva ya aparece en su semana.','alumno'],
+ ['Marcá el entreno','Tocá "Lo hice" en la sesión de hoy: el formulario se abre con los datos del plan cargados.','alumno'],
+ ['Contá cómo fue','Cargá km, tiempo, esfuerzo y dolor. Probá poner dolor en 6 o más.','alumno'],
+ ['Mirá lo que ve la profe','El panel se actualiza solo: alertas, cumplimiento y gráfico de carga.','profe']];
+
+let S;
+const init=()=>{S={step:1,plan:false,logged:false,form:false,save:null,view:'profe',km:7,time:'38:30',rpe:8,sleep:3,pain:2,zone:'',err:''};render()};
+
+/* ---------- pantallas ---------- */
+const top=t=>`<div class="top"><div class="mini">PR</div><span class="tag">${t}</span></div>`;
+const profePlan=()=>`${top('Planes')}<div class="h">Semana 23 – 29 nov</div>
+ <div class="card"><div class="lbl">¿Para quién?</div><div class="chips" style="margin-top:6px"><span class="chip on">Todos</span><span class="chip">Turno Mañana</span><span class="chip">Nivel 3</span></div></div>
+ <div class="card"><div class="ses"><div>Lun · Fondo<small>8 km · RPE 4</small></div><span class="nx">Plan</span></div>
+ ${S.plan?`<div class="ses"><div>Mié · Pasadas<small>7 km · RPE 8 · 6 × 800 m Z4</small></div><span class="ok">Nueva ✓</span></div>`:`<div class="ses"><div>Mié<small>Sin sesión</small></div><span class="nx">—</span></div>`}
+ <div class="ses"><div>Sáb · Fondo Largo<small>14 km · RPE 5</small></div><span class="nx">Plan</span></div></div>
+ ${S.plan?`<div class="toast">Plan publicado para el equipo</div>`:`<div class="card"><div class="lbl">Nueva sesión</div>
+ <div class="f"><label>Día y tipo</label><input value="Miércoles · Pasadas" readonly></div>
+ <div class="row"><div class="f" style="flex:1"><label>Km</label><input value="7" readonly></div><div class="f" style="flex:1"><label>Intensidad (RPE)</label><input value="8" readonly></div></div>
+ <div class="f"><label>Bloque · 800 m en Z4</label><div class="kp" style="grid-template-columns:repeat(4,1fr);margin:0"><div><small>N1</small><b>3</b></div><div><small>N2</small><b>4</b></div><div><small>N3</small><b>6</b></div><div><small>N4</small><b>8</b></div></div></div>
+ <button class="btn y full pulse" data-a="plan">AGREGAR AL PLAN</button></div>`}`;
+
+const sessionsKm=()=>8+(S.save?S.save.km:0);
+const alumnoLogin=()=>`<div style="padding-top:60px;text-align:center"><div class="mini" style="width:64px;height:64px;font-size:34px;margin:0 auto 18px;border-radius:16px">PR</div><div class="h">Hola de nuevo</div></div>
+ <div class="f"><label>Código de alumno</label><input value="PR001" readonly></div>
+ <div class="f"><label>PIN</label><div class="pin"><span>•</span><span>•</span><span>•</span><span>•</span></div></div>
+ <button class="btn full pulse" data-a="login" ${S.plan?'':'disabled style="opacity:.4"'}>ENTRAR</button>
+ ${S.plan?'':'<p class="tag" style="text-align:center">Primero la profe tiene que armar el plan.</p>'}`;
+
+const alumnoHome=()=>{
+ const proj=riegel(MARCA.min,MARCA.km,OBJ.km),av=Math.min(100,OBJ.min/proj*100),done=1+(S.save?1:0);
+ return `${top('Inicio')}<div class="h">Hola, Martín</div>
+ <div class="card v"><div class="lbl">Objetivo · 21K en 1:45:00</div><div class="row"><div class="big">${av.toFixed(0)}%</div><div style="text-align:right;font-size:12px">Marca 10K: 48:40<br>Proyección: ${fmt(proj)}</div></div><div class="bar"><span style="width:${av}%"></span></div></div>
+ <div class="card"><div class="row"><div class="lbl">Mi semana · nivel 3</div><span class="tag">${done}/3 ✓</span></div>
+  <div class="ses"><div>Lun · Fondo<small>8 km</small></div><span class="ok">Hecho ✓</span></div>
+  ${S.plan?`<div class="ses"><div>Mié · Pasadas<small>7 km · 6 × 800 m en Z4</small></div>${S.save?'<span class="ok">Hecho ✓</span>':'<button class="btn y pulse" data-a="hice">Lo hice</button>'}</div>`:''}
+  <div class="ses"><div>Sáb · Fondo Largo<small>14 km</small></div><span class="nx">Próximo</span></div></div>
+ <div class="card"><div class="row"><div class="lbl">Km de la semana</div><b class="dsp" style="font-size:24px">${sessionsKm()} km</b></div><small class="tag">Semana pasada: 28 km</small></div>
+ <div class="card"><div class="lbl" style="margin-bottom:8px">Tus ritmos</div><div class="zones">${ZONES.map(([n,a,b])=>`<div><small class="tag">${n}</small><b>${pace(p5*b)} – ${pace(p5*a)}</b></div>`).join('')}</div></div>`};
+
+const alumnoForm=()=>{
+ const min=parseT(S.time),r=min/S.km,load=Math.round(min*S.rpe);
+ return `${top('Mi entreno')}<div class="h">¿Cómo te fue?</div>
+ <div class="card"><div class="chips"><span class="chip on">Pasadas</span><span class="chip">Fondo</span><span class="chip">Tempo</span></div>
+ <div class="row"><div class="f" style="flex:1"><label for="km">Km que hiciste</label><input id="km" data-k="km" type="number" step=".1" min="0" inputmode="decimal" value="${S.km}"></div><div class="f" style="flex:1"><label for="tm">Tiempo</label><input id="tm" data-k="time" value="${S.time}" placeholder="mm:ss"></div></div>
+ <div class="live"><div><small class="tag">Ritmo</small><b id="lr">${isFinite(r)&&r>0?pace(r)+'/km':'—'}</b></div><div><small class="tag">Carga</small><b id="ll">${isFinite(load)?load+' UA':'—'}</b></div></div>
+ <div class="f"><label for="rp">Esfuerzo (RPE): <span id="rv">${S.rpe}</span> · <span class="emo" id="re">${RPE[S.rpe]}</span></label><input id="rp" type="range" min="1" max="10" data-k="rpe" value="${S.rpe}"></div>
+ <div class="f"><label>Sueño</label><div class="chips">${[1,2,3,4,5].map(v=>`<button class="chip ${S.sleep==v?'on':''}" data-sl="${v}">${v}</button>`).join('')}</div></div>
+ <div class="f"><label for="dl">Dolor: <span id="dv">${S.pain}</span>/10</label><input id="dl" type="range" min="0" max="10" data-k="pain" value="${S.pain}"></div>
+ <div class="f" id="zf" ${S.pain>=4?'':'hidden'}><label for="zn">¿Dónde te duele?</label><select id="zn" data-k="zone"><option value="">Elegí la zona</option>${['Rodilla','Gemelo','Tobillo','Cadera','Espalda'].map(z=>`<option ${S.zone==z?'selected':''}>${z}</option>`).join('')}</select></div>
+ <p class="err" id="er">${S.err}</p>
+ <button class="btn y full pulse" data-a="save">GUARDAR ENTRENO</button></div>`};
+
+const profePanel=()=>{
+ const s=S.save,list=[...HIST,{f:'25/11',t:'Pasadas',km:s.km,min:s.min,rpe:s.rpe,d:s.pain}];
+ const badges=[];if(s.pain>=6)badges.push(['r','Dolor alto']);else if(s.pain>=4)badges.push(['w','Molestia']);
+ const thisW=184+s.load,prevW=872;if(thisW>prevW*1.3)badges.push(['w','Subió la carga']);if(!badges.length)badges.push(['','Al día']);
+ const km30=list.reduce((a,x)=>a+x.km,0),plan30=8+7+14+8+7,cum=Math.min(100,Math.round(km30/plan30*100));
+ const dol=(list.reduce((a,x)=>a+x.d,0)/list.length).toFixed(1),car=list.reduce((a,x)=>a+Math.round(x.min*x.rpe),0);
+ const mx=Math.max(...list.map(x=>x.min*x.rpe));
+ return `${top('Panel')}<div class="h">Hola, Lorena</div>
+ <div class="kp"><div><small>Activos</small><b>4</b></div><div><small>Alertas</small><b style="color:var(--red)">${3+(s.pain>=6?1:0)}</b></div><div><small>Km equipo · nov</small><b>${(212+s.km).toFixed(0)}</b></div></div>
+ <div class="card"><div class="lbl">Alumnos · Turno Mañana y Tarde</div>
+  <div class="stu new"><div class="av">MS</div><div style="flex:1">Martín Sosa<br>${badges.map(([c,t])=>`<span class="badge ${c}">${t}</span>`).join('')}${s.pain>=4?`<span class="badge w">${s.zone}</span>`:''}</div><span class="ok">Nuevo</span></div>
+  ${OTROS.map(o=>`<div class="stu"><div class="av">${o.n.split(' ').map(w=>w[0]).join('')}</div><div style="flex:1">${o.n}<br>${o.b.map(([c,t])=>`<span class="badge ${c}">${t}</span>`).join('')}</div></div>`).join('')}</div>
+ <div class="card"><div class="lbl">Seguimiento · Martín · 30 días</div>
+  <div class="kp" style="margin-top:8px;grid-template-columns:repeat(2,1fr)"><div><small>Km realizados</small><b>${km30}</b></div><div><small>Cumplimiento</small><b>${cum}%</b></div><div><small>Carga acumulada</small><b>${car} UA</b></div><div><small>Dolor promedio</small><b>${dol}</b></div></div>
+  <div class="lbl">Carga por sesión · puntos: dolor</div>
+  <div class="chart"><svg viewBox="0 0 250 130" preserveAspectRatio="none">${list.map((x,i)=>{const h=(x.min*x.rpe)/mx*90,X=12+i*48;return `<rect x="${X}" y="${105-h}" width="30" height="${h}" rx="4" fill="${i==list.length-1?'#f4d638':'#8b5cf6'}"/><circle cx="${X+15}" cy="${105-h-8}" r="${3+x.d*.8}" fill="${x.d>=6?'#ff6b70':x.d>=4?'#f4d638':'#51c68b'}"/>`}).join('')}</svg></div>
+  <div class="row tag" style="font-size:10px">${list.map(x=>`<span>${x.f}</span>`).join('')}</div>
+  <p class="tag" style="margin:8px 0 0">Último entreno: ${s.km} km en ${fmt(s.min)} · ritmo ${pace(s.min/s.km)}/km · carga ${s.load} UA</p></div>`};
+
+/* ---------- render ---------- */
+const render=()=>{
+ $('#steps').innerHTML=STEPS.map(([t,p,w],i)=>`<div class="step ${S.step==i+1?'on':S.step>i+1?'done':''}"><b><i>${S.step>i+1?'✓':i+1}</i>${t}</b><p>${p}</p><div class="who">En el celular de ${w=='profe'?'la profe':'Martín'}</div></div>`).join('')+(S.step>5?`<div class="step on"><b><i>✓</i>Circuito completo</b><p>Eso es lo que hace el sistema todos los días: lo que carga el alumno llega al profe sin planillas ni mensajes.</p></div>`:'');
+ const pos=Math.min(S.step-1,4)/4*100;
+ $('#rail').querySelectorAll('.mk').forEach(m=>m.remove());
+ for(let i=0;i<5;i++){const m=document.createElement('i');m.className='mk'+(i<S.step-1||S.step>5?' on':'');m.style.left=i*25+'%';$('#rail').appendChild(m)}
+ $('#fill').style.width=(S.step>5?100:pos)+'%';$('#runner').style.left=(S.step>5?100:pos)+'%';
+ $('#sp').innerHTML=S.save?profePanel():profePlan();
+ $('#sa').innerHTML=!S.logged?alumnoLogin():S.form?alumnoForm():alumnoHome();
+ const who=S.step<=5?STEPS[Math.min(S.step,5)-1][2]:'profe';
+ if(S.manual)S.view=S.manual;else S.view=who;
+ $('#pp').classList.toggle('dim',who!=='profe');$('#pa').classList.toggle('dim',who!=='alumno');
+ $('#lp').classList.toggle('act',who==='profe');$('#la').classList.toggle('act',who==='alumno');
+ $('#wp').classList.toggle('act',S.view==='profe');$('#wa').classList.toggle('act',S.view==='alumno');
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.view));
+};
+const go=n=>{S.step=n;S.manual=null;render()};
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-a]'),sl=e.target.closest('[data-sl]'),tab=e.target.closest('[data-tab]');
+ if(tab){S.manual=tab.dataset.tab;render();return}
+ if(sl){S.sleep=+sl.dataset.sl;render();return}
+ if(!a||a.disabled)return;
+ const act=a.dataset.a;
+ if(act==='plan'){S.plan=true;go(2)}
+ else if(act==='login'){S.logged=true;go(3)}
+ else if(act==='hice'){S.form=true;go(4)}
+ else if(act==='save'){
+  const min=parseT(S.time);
+  if(!(S.km>0))S.err='Ingresá los km que hiciste.';
+  else if(!(min>0))S.err='Ingresá el tiempo (mm:ss).';
+  else if(S.pain>=4&&!S.zone)S.err='Con dolor de 4 o más, elegí la zona.';
+  else{S.err='';S.save={km:+S.km,min,rpe:S.rpe,pain:S.pain,zone:S.zone,load:Math.round(min*S.rpe)};S.form=false;go(5);setTimeout(()=>{S.step=6;render()},2600);return}
+  $('#er').textContent=S.err;
+ }
+});
+document.addEventListener('input',e=>{
+ const k=e.target.dataset.k;if(!k)return;
+ S[k]=k==='time'||k==='zone'?e.target.value:+e.target.value;
+ const min=parseT(S.time),r=min/S.km;
+ if($('#lr')){$('#lr').textContent=isFinite(r)&&r>0?pace(r)+'/km':'—';$('#ll').textContent=min>0?Math.round(min*S.rpe)+' UA':'—'}
+ if(k==='rpe'){$('#rv').textContent=S.rpe;$('#re').textContent=RPE[S.rpe]}
+ if(k==='pain'){$('#dv').textContent=S.pain;$('#zf').hidden=S.pain<4}
+});
+$('#reset').addEventListener('click',init);
+init();
+}
+</script>
+</body>
+</html>

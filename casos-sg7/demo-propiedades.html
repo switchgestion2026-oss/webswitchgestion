@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador con match · Demo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#31455C;--navy-d:#263B50;--navy-l:#3D5470;--teal:#4E807D;--sage:#6D8A85;--sand:#E7D7B8;--mag:#D40A8C;--bronze:#B8946A;--graph:#151A1E;--bg:#F6F1E7;--line:#DDD2BE}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--graph)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.sg{background:var(--graph);color:#E7D7B8;font-size:13px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 16px}
+.sg a{color:#fff;font-weight:600}
+.hero{background:linear-gradient(180deg,var(--navy-d),var(--navy));color:#fff;padding:40px 20px 120px}
+.hero .in{max-width:1100px;margin:0 auto}
+.hero small{font-family:"IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--sand);font-size:12px}
+.hero h1{font-size:clamp(32px,5vw,52px);margin:10px 0 8px}
+.hero p{margin:0;color:#D5DCE4;max-width:60ch}
+.box{max-width:1100px;margin:-90px auto 0;background:#fff;border-radius:20px;box-shadow:0 30px 60px -30px rgba(21,26,30,.45);padding:24px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--navy)}
+select,input[type=number]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;color:var(--graph)}
+select:disabled{background:#F3EFE7;color:#9a9a9a}
+.zonas{grid-column:span 2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips .empty{font-size:13px;color:#8a8f94;font-weight:400}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.row2 .lbl{font-size:13px;font-weight:600;color:var(--navy);margin-right:4px}
+.go{margin-left:auto;background:var(--mag);color:#fff;border:0;border-radius:999px;min-height:50px;padding:0 26px;font-weight:600;cursor:pointer}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;color:#6b7178;margin-top:10px}
+main{max-width:1100px;margin:32px auto 120px;padding:0 20px}
+.empty-res{text-align:center;color:#6b7178;padding:40px 0}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:16/9;display:grid;place-items:center;color:rgba(255,255,255,.85)}
+.ph svg{width:64px;height:64px}
+.feat .ph{aspect-ratio:16/8}
+.badge{position:absolute;left:12px;top:12px;background:rgba(21,26,30,.75);color:#fff;font-size:12px;border-radius:999px;padding:4px 10px}
+.ring{--p:0;position:absolute;right:14px;bottom:-34px;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--mag) calc(var(--p)*1%),#EFE6D6 0);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
+.ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.ring b{position:relative;font:600 20px "IBM Plex Mono";color:var(--navy)}
+.sm .ring{width:62px;height:62px;bottom:-26px}.sm .ring b{font-size:15px}.sm .ring::before{inset:6px}
+.body{padding:18px 18px 16px;display:grid;gap:6px;flex:1;align-content:start}
+.body h3{font-size:22px;padding-right:80px}.sm .body h3{font-size:18px;padding-right:60px}
+.meta{font-size:14px;color:#5a6168}
+.price{font:600 18px "IBM Plex Mono";color:var(--navy)}
+.feats{display:flex;gap:12px;font-size:13px;color:#5a6168;flex-wrap:wrap}
+.btn{justify-self:start;margin-top:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;min-height:42px;padding:0 18px;cursor:pointer;font-weight:600}
+.btn.ghost{background:#fff;color:var(--navy)}
+.side{display:grid;gap:18px}
+.more h2{font-size:26px;margin:40px 0 16px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cta{position:fixed;left:0;right:0;bottom:0;background:var(--navy-d);color:#fff;padding:12px 20px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:5}
+.cta a{background:var(--mag);color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600}
+dialog{border:0;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(21,26,30,.55)}
+.dl{padding:22px}
+.dl h3{font-size:24px;margin-bottom:6px}
+.why{margin:16px 0;border-top:1px solid var(--line)}
+.why div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.why .ok{color:var(--teal);font-weight:600}.why .no{color:#a34a4a}.why .mid{color:var(--bronze);font-weight:600}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:16px;margin-top:4px}
+.note{font-size:12.5px;color:#6b7178;margin-top:10px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.zonas{grid-column:span 2}.top{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.zonas{grid-column:auto}.mgrid{grid-template-columns:1fr}.go{width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<div class="sg">Demo con datos ficticios · Sistema hecho por <b>Switch Gestión</b> <a href="https://wa.me/5492284673329?text=Hola%20Flor%2C%20vi%20la%20demo%20del%20buscador%20inmobiliario" target="_blank" rel="noopener">Quiero uno así</a></div>
+<header class="hero"><div class="in">
+  <small>Caso real · nombre reservado</small>
+  <h1>Encontrá la propiedad que más se parece a lo que buscás</h1>
+  <p>Completá lo que te importa. El sistema compara tu búsqueda con toda la cartera y ordena las propiedades por porcentaje de compatibilidad.</p>
+</div></header>
+
+<form class="box" id="f" autocomplete="off">
+  <div class="grid">
+    <label>Operación<select id="op"><option value="">Elegí</option><option>Venta</option><option>Alquiler</option><option>Ambos</option></select></label>
+    <label>Tipo<select id="tipo"><option value="">Elegí</option><option>Casa</option><option>Departamento</option><option>Local</option><option>Lote</option><option>Todas</option></select></label>
+    <label>Localidad<select id="loc" disabled><option value="">Cualquiera</option></select></label>
+    <label>Presupuesto hasta<input id="pres" type="number" min="0" step="1000" inputmode="numeric" placeholder="Ej. 90000"></label>
+    <div class="zonas"><label id="zl">Zonas</label><div class="chips" id="zonas" role="group" aria-labelledby="zl"><span class="empty">Elegí operación y tipo para ver las zonas</span></div></div>
+    <label>Moneda<select id="mon"><option>USD</option><option>ARS</option></select></label>
+    <label>Dormitorios mín.<select id="dorm"><option value="0">Indistinto</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  </div>
+  <div class="row2">
+    <span class="lbl">Quiero que tenga:</span>
+    <button type="button" class="chip" data-x="garage" aria-pressed="false">Garage</button>
+    <button type="button" class="chip" data-x="patio" aria-pressed="false">Patio</button>
+    <button type="button" class="chip" data-x="pileta" aria-pressed="false">Pileta</button>
+    <button type="button" class="chip" data-x="quincho" aria-pressed="false">Quincho</button>
+    <button class="go" id="go" disabled>Buscar propiedades</button>
+  </div>
+  <p class="hint" id="hint">Probá cambiar el presupuesto o los dormitorios y volvé a buscar: el porcentaje se mueve.</p>
+</form>
+
+<main id="res"></main>
+
+<div class="cta">¿Querés un buscador así en tu inmobiliaria? <a href="https://wa.me/5492284673329?text=Hola%20Flor%2C%20quiero%20un%20sistema%20con%20match%20para%20mi%20inmobiliaria" target="_blank" rel="noopener">Escribirle a Switch Gestión</a></div>
+
+<dialog id="dlg"><div class="dl" id="dlb"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=[
+ {id:1,t:'Casa con jardín amplio',tipo:'Casa',op:'Venta',loc:'Ciudad Norte',bar:'Centro',precio:95000,mon:'USD',dorm:3,banos:2,garage:1,patio:1,pileta:1,quincho:0},
+ {id:2,t:'Depto luminoso 2 amb',tipo:'Departamento',op:'Alquiler',loc:'Ciudad Norte',bar:'Centro',precio:450000,mon:'ARS',dorm:1,banos:1,garage:0,patio:0,pileta:0,quincho:0},
+ {id:3,t:'Casa a reciclar',tipo:'Casa',op:'Venta',loc:'Ciudad Norte',bar:'Los Pinos',precio:62000,mon:'USD',dorm:2,banos:1,garage:1,patio:1,pileta:0,quincho:0},
+ {id:4,t:'Lote en esquina',tipo:'Lote',op:'Venta',loc:'Ciudad Sur',bar:'El Llano',precio:28000,mon:'USD',dorm:0,banos:0,garage:0,patio:0,pileta:0,quincho:0},
+ {id:5,t:'Local sobre avenida',tipo:'Local',op:'Alquiler',loc:'Ciudad Norte',bar:'Centro',precio:800000,mon:'ARS',dorm:0,banos:1,garage:0,patio:0,pileta:0,quincho:0},
+ {id:6,t:'Casa familiar con quincho',tipo:'Casa',op:'Venta',loc:'Ciudad Sur',bar:'Jardines',precio:110000,mon:'USD',dorm:4,banos:2,garage:1,patio:1,pileta:1,quincho:1},
+ {id:7,t:'Depto 3 amb con balcón',tipo:'Departamento',op:'Venta',loc:'Ciudad Norte',bar:'Los Pinos',precio:70000,mon:'USD',dorm:2,banos:1,garage:1,patio:0,pileta:0,quincho:0},
+ {id:8,t:'Casa PH con patio',tipo:'Casa',op:'Alquiler',loc:'Ciudad Norte',bar:'Jardines',precio:600000,mon:'ARS',dorm:2,banos:1,garage:0,patio:1,pileta:0,quincho:0},
+ {id:9,t:'Casa con parrilla y garage',tipo:'Casa',op:'Venta',loc:'Ciudad Norte',bar:'Jardines',precio:84000,mon:'USD',dorm:3,banos:1,garage:1,patio:1,pileta:0,quincho:1},
+ {id:10,t:'Casa en alquiler con fondo',tipo:'Casa',op:'Alquiler',loc:'Ciudad Norte',bar:'Los Pinos',precio:520000,mon:'ARS',dorm:3,banos:1,garage:1,patio:1,pileta:0,quincho:0},
+ {id:11,t:'Chalet con pileta',tipo:'Casa',op:'Venta',loc:'Ciudad Sur',bar:'El Llano',precio:88000,mon:'USD',dorm:3,banos:2,garage:1,patio:1,pileta:1,quincho:1},
+ {id:12,t:'Monoambiente céntrico',tipo:'Departamento',op:'Alquiler',loc:'Ciudad Sur',bar:'Jardines',precio:380000,mon:'ARS',dorm:1,banos:1,garage:0,patio:0,pileta:0,quincho:0},
+ {id:13,t:'Casa a estrenar',tipo:'Casa',op:'Venta',loc:'Ciudad Norte',bar:'Centro',precio:121000,mon:'USD',dorm:3,banos:2,garage:1,patio:1,pileta:0,quincho:0},
+ {id:14,t:'Depto 2 dormitorios',tipo:'Departamento',op:'Venta',loc:'Ciudad Norte',bar:'Centro',precio:58000,mon:'USD',dorm:2,banos:1,garage:0,patio:0,pileta:0,quincho:0}
+];
+const HUE={Casa:180,Departamento:212,Local:30,Lote:95};
+const ICO={Casa:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',Departamento:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',Local:'<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M10 20v-6h4v6"/>',Lote:'<path d="M3 20h18M5 20l3-9 4 4 3-6 4 11"/>'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=p=>(p.mon==='USD'?'USD ':'$ ')+p.precio.toLocaleString('es-AR')+(p.op==='Alquiler'?' /mes':'');
+const op=$('#op'),tipo=$('#tipo'),loc=$('#loc'),zonas=$('#zonas'),go=$('#go');
+let zSel=new Set(),xSel=new Set();
+
+const ready=()=>op.value&&tipo.value;
+function refreshLoc(){
+  const ok=ready();loc.disabled=!ok;go.disabled=!ok;
+  const cur=loc.value;
+  const ls=[...new Set(P.map(p=>p.loc))].sort();
+  loc.innerHTML='<option value="">Cualquiera</option>'+ls.map(l=>`<option${l===cur?' selected':''}>${l}</option>`).join('');
+  refreshZonas();
+}
+function refreshZonas(){
+  if(!ready()){zonas.innerHTML='<span class="empty">Elegí operación y tipo para ver las zonas</span>';zSel.clear();return}
+  const zs=[...new Set(P.filter(p=>!loc.value||p.loc===loc.value).map(p=>p.bar))].sort();
+  zSel=new Set([...zSel].filter(z=>zs.includes(z)));
+  zonas.innerHTML=zs.map(z=>`<button type="button" class="chip" data-z="${esc(z)}" aria-pressed="${zSel.has(z)}">${esc(z)}</button>`).join('');
+}
+op.addEventListener('change',refreshLoc);tipo.addEventListener('change',refreshLoc);loc.addEventListener('change',refreshZonas);
+zonas.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z;zSel.has(z)?zSel.delete(z):zSel.add(z);b.setAttribute('aria-pressed',zSel.has(z))});
+$$('[data-x]').forEach(b=>b.addEventListener('click',()=>{const x=b.dataset.x;xSel.has(x)?xSel.delete(x):xSel.add(x);b.setAttribute('aria-pressed',xSel.has(x))}));
+
+/* Motor de match: solo puntúa lo que el usuario pidió */
+function score(p,q){
+  const rows=[];let pts=0,max=0,bonus=0;
+  const add=(lbl,got,of,cls,det)=>{pts+=got;max+=of;rows.push({lbl,got,of,cls,det})};
+  if(q.tipo!=='Todas')add('Tipo',20,20,'ok',p.tipo);
+  add('Operación',q.op==='Ambos'||q.op===p.op?10:0,10,q.op==='Ambos'||q.op===p.op?'ok':'no',p.op);
+  if(q.pres>0){
+    let g=0,det='';
+    if(p.mon!==q.mon){det='Moneda distinta ('+p.mon+'): no se compara'}
+    else{const r=p.precio/q.pres;g=r>=.7&&r<=1?20:r>1&&r<=1.1?14:r>1.1&&r<=1.25?8:r>=.5&&r<.7?10:0;det=Math.round(r*100)+'% de tu presupuesto'}
+    add('Precio',g,20,g===20?'ok':g?'mid':'no',det);
+  }
+  if(q.zonas.length)add('Zona',15,15,'ok',p.bar);
+  if(q.loc)add('Localidad',10,10,'ok',p.loc);
+  if(q.dorm>0){const d=p.dorm>=q.dorm?10:p.dorm===q.dorm-1?5:0;add('Dormitorios',d,10,d===10?'ok':d?'mid':'no',p.dorm+' (pediste '+q.dorm+')')}
+  for(const x of ['garage','patio'])if(q.x.includes(x))add(x[0].toUpperCase()+x.slice(1),p[x]?5:0,5,p[x]?'ok':'no',p[x]?'Tiene':'No tiene');
+  for(const x of ['pileta','quincho'])if(q.x.includes(x)){const g=p[x]?2:0;bonus+=g;rows.push({lbl:x[0].toUpperCase()+x.slice(1)+' (extra)',got:g,of:null,cls:g?'ok':'no',det:g?'Suma +2%':'No tiene'})}
+  const pct=Math.min(100,Math.round(pts/max*100)+bonus);
+  return {pct,rows,pts,max,bonus};
+}
+function query(){return{op:op.value,tipo:tipo.value,loc:loc.value,zonas:[...zSel],pres:+$('#pres').value||0,mon:$('#mon').value,dorm:+$('#dorm').value,x:[...xSel]}}
+
+const ph=(p,big)=>`<div class="ph" style="background:linear-gradient(140deg,hsl(${HUE[p.tipo]} 26% ${big?42:46}%),hsl(${HUE[p.tipo]} 30% 24%))"><span class="badge">${esc(p.op)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">${ICO[p.tipo]}</svg><div class="ring" style="--p:${p.s.pct}"><b>${p.s.pct}%</b></div></div>`;
+const info=p=>`<h3>${esc(p.t)}</h3><div class="meta">${esc(p.tipo)} · ${esc(p.bar)}, ${esc(p.loc)}</div><div class="price">${money(p)}</div><div class="feats">${p.dorm?`<span>${p.dorm} dorm.</span>`:''}${p.banos?`<span>${p.banos} baño${p.banos>1?'s':''}</span>`:''}${p.garage?'<span>Garage</span>':''}${p.patio?'<span>Patio</span>':''}${p.pileta?'<span>Pileta</span>':''}${p.quincho?'<span>Quincho</span>':''}</div>`;
+
+let last=[];
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();if(!ready())return;
+  const q=query();
+  last=P.filter(p=>(q.tipo==='Todas'||p.tipo===q.tipo)&&(!q.loc||p.loc===q.loc)&&(!q.zonas.length||q.zonas.includes(p.bar)))
+    .map(p=>({...p,s:score(p,q)})).sort((a,b)=>b.s.pct-a.s.pct||a.precio-b.precio);
+  const r=$('#res');
+  if(!last.length){r.innerHTML='<p class="empty-res">No hay propiedades publicadas de ese tipo en esa ubicación. Probá con otra zona o con "Todas".</p>';return}
+  const [f,...rest]=last,sec=rest.slice(0,2),more=rest.slice(2);
+  r.innerHTML=`<div class="top"><article class="card feat">${ph(f,1)}<div class="body">${info(f)}<button class="btn" data-id="${f.id}">Ver propiedad</button></div></article>
+    <div class="side">${sec.map(p=>`<article class="card sm">${ph(p)}<div class="body">${info(p)}<button class="btn ghost" data-id="${p.id}">Ver detalles</button></div></article>`).join('')}</div></div>
+    ${more.length?`<section class="more"><h2>También pueden interesarte</h2><div class="mgrid">${more.map(p=>`<article class="card sm">${ph(p)}<div class="body">${info(p)}<button class="btn ghost" data-id="${p.id}">Ver detalles</button></div></article>`).join('')}</div></section>`:''}`;
+  r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+$('#res').addEventListener('click',e=>{
+  const b=e.target.closest('[data-id]');if(!b)return;
+  const p=last.find(x=>x.id==b.dataset.id);
+  $('#dlb').innerHTML=`<h3>${esc(p.t)}</h3><div class="meta">${esc(p.tipo)} · ${esc(p.bar)}, ${esc(p.loc)} · <span class="mono">${money(p)}</span></div>
+   <div class="why">${p.s.rows.map(r=>`<div><span>${r.lbl} <span class="meta">· ${esc(r.det)}</span></span><span class="mono ${r.cls}">${r.of===null?'+'+r.got:r.got+'/'+r.of}</span></div>`).join('')}</div>
+   <div class="tot"><span>Compatibilidad</span><span class="mono">${p.s.pts}/${p.s.max} pts${p.s.bonus?' + '+p.s.bonus+' extra':''} = ${p.s.pct}%</span></div>
+   <p class="note">Solo cuenta lo que completaste: si no elegís zona o dormitorios, esos puntos no entran en el total. Los precios en otra moneda no se comparan.</p>
+   <div class="row2"><button class="btn ghost" id="cl">Cerrar</button><button class="btn" id="ct">Quiero visitarla</button></div>`;
+  $('#dlg').showModal();
+  $('#cl').onclick=()=>$('#dlg').close();
+  $('#ct').onclick=()=>{$('#dlb').innerHTML='<h3>¡Listo!</h3><p>En el sistema real, tu consulta llega al panel de la inmobiliaria vinculada a esta propiedad y queda registrada para el seguimiento.</p><div class="row2"><button class="btn" id="cl2">Cerrar</button></div>';$('#cl2').onclick=()=>$('#dlg').close()};
+});
+}
+</script>
+</body>
+</html>

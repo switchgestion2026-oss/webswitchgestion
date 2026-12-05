@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manos a la Obra · Kiosco de combustible · Demo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#185FA5;--navy:#1F2D3D;--sky:#5AA9E6;--orange:#E8833A;--bg:#EEF3F8;--line:#D6E0EA;--ok:#2E9E5B;--mid:#185FA5;--warn:#E3B22B;--bad:#D64545}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--navy);padding-bottom:110px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sg{background:var(--navy);color:#C9D6E3;font-size:13px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 16px}
+.sg a{color:#fff;font-weight:600}.sg button{background:none;border:1px solid #4a6078;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px}
+header{background:var(--blue);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:40px;height:40px}
+.brand b{display:block;font-size:20px;line-height:1.1}.brand span{font-size:13px;opacity:.85}
+.who{text-align:right;font-size:14px}.who b{display:block}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+.stock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(31,45,61,.08)}
+.st .h{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.st .v{font-size:22px;font-weight:700;margin-top:2px}.st .v small{font-size:14px;font-weight:500;color:#5b6b7c}
+.bar{position:relative;height:12px;border-radius:999px;background:#E6ECF2;overflow:hidden;margin-top:8px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;transition:width .35s}
+.bar i.use{background:repeating-linear-gradient(45deg,#c7d2dd 0 6px,#e3e9ef 6px 12px)}
+.st .u{font-size:12px;color:#6b7a8a;margin-top:6px;display:flex;justify-content:space-between}
+.upd{display:flex;justify-content:flex-end;font-size:12px;color:#6b7a8a;margin:8px 2px 0;gap:6px;align-items:center}
+.upd button{border:0;background:none;color:var(--blue);font-size:16px}
+.sec{margin:22px 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;color:#5b6b7c}
+.eq{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(31,45,61,.08);margin-bottom:10px;overflow:hidden}
+.acc{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:#fff;padding:14px 16px;font-weight:700;font-size:17px;color:var(--navy);min-height:56px}
+.acc .ar{transition:transform .2s}.acc[aria-expanded=true] .ar{transform:rotate(180deg)}
+.rows{display:none;border-top:1px solid var(--line)}.acc[aria-expanded=true]+.rows{display:block}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);min-height:64px}
+.row:last-child{border-bottom:0}
+.row.on{background:#EAF3FC}
+.pic{width:44px;height:44px;border-radius:10px;background:#DCE8F4;display:grid;place-items:center;font-size:22px;flex:none}
+.nm{flex:1;text-align:left;border:0;background:none;font-weight:600;font-size:16px;color:var(--navy);min-height:44px;padding:0 4px}
+.nm small{display:block;font-weight:400;font-size:12.5px;color:#6b7a8a}
+.pill{min-width:76px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}
+.pill.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.pm{display:flex;align-items:center;gap:4px}
+.pm button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:700;color:var(--navy)}
+.pm output{min-width:70px;text-align:center;font-weight:700;font-size:14px}
+.pm .e{font-size:18px}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit}
+.log{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(31,45,61,.08)}
+.log div{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:12px}
+.log div:last-child{border-bottom:0}.log b{min-width:46px;color:var(--blue)}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 16px;transform:translateY(110%);transition:transform .25s;z-index:5}
+.foot.show{transform:none}
+.foot button{background:var(--orange);border:0;color:#fff;font-weight:700;border-radius:14px;min-height:54px;padding:0 28px;font-size:17px;letter-spacing:.04em}
+.ov{position:fixed;inset:0;background:rgba(31,45,61,.6);display:none;place-items:center;z-index:10;padding:16px}
+.ov.on{display:grid}
+.cf{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:20px;max-height:90vh;overflow:auto}
+.cf h2{margin:0 0 12px;font-size:22px}
+.cf .it{border-bottom:1px solid var(--line);padding:10px 0}.cf .it b{display:block}.cf .it span{font-size:14px;color:#46596c}
+.cf .bt{display:flex;gap:10px;margin-top:16px}.cf .bt button{flex:1;min-height:52px;border-radius:14px;font-weight:700;border:2px solid var(--line);background:#fff}
+.cf .bt .ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.toast{visibility:hidden;position:fixed;left:50%;top:16px;transform:translate(-50%,-150%);background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;z-index:20;transition:transform .3s;max-width:92vw;font-size:14px}
+.toast.on{visibility:visible;transform:translate(-50%,0)}.toast.w{background:var(--bad)}
+.alert{background:#FFF4E0;border:1px solid #F1C98A;color:#7A4A00;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px;display:none}
+.alert.on{display:block}
+.wm{position:fixed;right:-30px;bottom:60px;width:260px;opacity:.05;pointer-events:none;z-index:-1}
+@media(max-width:640px){.pmr{flex-wrap:wrap}.pmr .nm{flex:1 1 calc(100% - 60px)}.pmr .pm{margin-left:54px}.stock{grid-template-columns:1fr 1fr}.pm output{min-width:54px}.pill{min-width:64px}.who{text-align:left}}
+</style>
+</head>
+<body>
+<div class="sg">Demo con datos ficticios · Sistema hecho por <b>Switch Gestión</b> <a href="https://wa.me/5492284673329?text=Hola%20Flor%2C%20vi%20la%20demo%20del%20kiosco%20de%20combustible" target="_blank" rel="noopener">Quiero uno así</a> <button id="reset">Reiniciar demo</button></div>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="18"/><path d="M12 26c2-6 4-9 8-9s6 3 8 9M14 17l3-5M26 17l-3-5"/></svg><div><b>Manos a la Obra</b><span>Carga de combustible</span></div></div>
+  <div class="who"><b id="hoy"></b>Encargada: Operaria A</div>
+</header>
+<svg class="wm" viewBox="0 0 40 40" fill="none" stroke="#1F2D3D" stroke-width="2"><circle cx="20" cy="20" r="18"/><path d="M12 26c2-6 4-9 8-9s6 3 8 9M14 17l3-5M26 17l-3-5"/></svg>
+
+<div class="wrap">
+  <div class="stock" id="stock"></div>
+  <div class="upd">Actualizado hoy <span id="upd"></span><button id="rf" aria-label="Actualizar stock">↻</button></div>
+  <div class="alert" id="alert" role="status"></div>
+
+  <div class="sec">EQUIPOS</div>
+  <div id="eqs"></div>
+
+  <div class="sec">OBSERVACIONES</div>
+  <textarea id="obs" placeholder="Algo para avisar a la administración (opcional)"></textarea>
+
+  <div class="sec">COMBUSTIBLE CARGADO · HOY</div>
+  <div class="log" id="log"></div>
+</div>
+
+<div class="foot" id="foot"><span id="cnt"></span><button id="save">GUARDAR CARGA</button></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="cft"><div class="cf"><h2 id="cft">Esta carga</h2><div id="sum"></div><div class="bt"><button id="back">Volver</button><button class="ok" id="conf">Confirmar</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ML2T=.06,CARRETEL=4.2,TANZA=[1,1.5,2,2.5,3,.5,0],DESM=[1,.5,0];
+const STOCK0={nafta:{n:'Nafta super',u:'L',max:85,v:62},gasoil:{n:'Gasoil',u:'L',max:40,v:31},dos:{n:'Mezcla 2T',u:'L',max:10,v:4.2},a10:{n:'Aceite 10w30',u:'L',max:10,v:6},a15:{n:'Aceite 15W-40',u:'L',max:10,v:7.5},tanza:{n:'Tanza',u:'m',max:170,v:96}};
+const EQ=[
+ ...[1,2,3,4,5,6,7].map(i=>({id:'d'+i,g:'desm',n:'Desmalezadora '+i,ic:'🌿',fuel:'nafta',dos:1,hab:1,desm:1})),
+ {id:'deuz',n:'Tractor Deuz',ic:'🚜',fuel:'gasoil',hab:20,step:1,oil:'a15',os:.5},
+ {id:'corte',n:'Tractor de corte',ic:'🚜',fuel:'nafta',hab:5,step:1,oil:'a10',os:.125},
+ {id:'sop',n:'Sopladora',ic:'💨',fuel:'nafta',dos:1,hab:1,step:.5},
+ {id:'c1',g:'otras',n:'Cortadora de pasto 1',ic:'🌱',fuel:'nafta',hab:1,step:.5},
+ {id:'c2',g:'otras',n:'Cortadora de pasto 2',ic:'🌱',fuel:'nafta',hab:1,step:.5},
+ {id:'mp',g:'otras',n:'Motopisón',ic:'🛠️',fuel:'nafta',hab:1,step:.5},
+ {id:'ms',g:'otras',n:'Motosierra',ic:'🪚',fuel:'nafta',dos:1,hab:.5,step:.5}
+];
+const KEY='sg-demo-kiosco';
+let S,L,log,alerted;
+const nf=(x,d=2)=>(+x.toFixed(d)).toLocaleString('es-AR');
+const vol=x=>x<1&&x>0?nf(x*1000,0)+' ml':nf(x)+' L';
+const now=()=>new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d){S=d.S;log=d.log;alerted=d.alerted;return}}catch(e){}S=JSON.parse(JSON.stringify(STOCK0));log=[{h:'08:12',t:'Tractor Deuz · Gasoil 20 L'}];alerted={}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({S,log,alerted}))}catch(e){}}
+const blank=()=>Object.fromEntries(EQ.map(e=>[e.id,{f:0,o:0,t:0}]));
+load();L=blank();
+$('#hoy').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+
+/* consumo de lo marcado */
+function cons(){
+  const c={nafta:0,gasoil:0,dos:0,a10:0,a15:0,tanza:0};
+  for(const e of EQ){const l=L[e.id];c[e.fuel]+=l.f;if(e.dos)c.dos+=l.f*ML2T;if(e.oil)c[e.oil]+=l.o}
+  for(const e of EQ)if(e.desm&&L[e.id].t)c.tanza+=L[e.id].t*CARRETEL;
+  return c;
+}
+const color=p=>p>60?'var(--ok)':p>40?'var(--mid)':p>25?'var(--warn)':'var(--bad)';
+function renderStock(){
+  const c=cons();
+  $('#stock').innerHTML=Object.entries(S).map(([k,s])=>{
+    const r=s.v-c[k],pc=Math.max(0,r/s.max*100),pv=Math.max(0,s.v/s.max*100);
+    return `<div class="st"><div class="h"><span>${s.n}</span><span>${Math.round(pc)}%</span></div>
+      <div class="v">${nf(Math.max(0,r),s.u==='m'?1:2)} <small>${s.u}${c[k]>0?' · antes '+nf(s.v,s.u==='m'?1:2):''}</small></div>
+      <div class="bar"><i class="use" style="width:${pv}%"></i><i style="width:${pc}%;background:${color(pc)}"></i></div>
+      <div class="u"><span>${c[k]>0?'Stock resultante':'Disponible'}</span><span>máx ${s.max} ${s.u}</span></div></div>`}).join('');
+}
+function fits(e,df,doil){
+  const c=cons();
+  if(df>0&&S[e.fuel].v-c[e.fuel]-df< -1e-9)return S[e.fuel].n;
+  if(df>0&&e.dos&&S.dos.v-c.dos-df*ML2T< -1e-9)return 'Mezcla 2T';
+  if(doil>0&&S[e.oil].v-c[e.oil]-doil< -1e-9)return S[e.oil].n;
+  return '';
+}
+function row(e){
+  const l=L[e.id],on=l.f||l.o||l.t;
+  let ctrl;
+  if(e.desm)ctrl=`<button class="pill${l.f?' on':''}" data-a="desm" data-id="${e.id}" aria-label="Nafta ${e.n}">⛽ ${l.f?(l.f===1?'1 L':'½'):'—'}</button><button class="pill${l.t?' on':''}" data-a="tanza" data-id="${e.id}" aria-label="Tanza ${e.n}">🧵 ${l.t?nf(l.t,1):'—'}</button>`;
+  else ctrl=`<div class="pm"><button data-a="f-" data-id="${e.id}" aria-label="Menos combustible">−</button><output>⛽ ${l.f?nf(l.f,1)+' L':'—'}</output><button data-a="f+" data-id="${e.id}" aria-label="Más combustible">+</button></div>`+(e.oil?`<div class="pm"><button data-a="o-" data-id="${e.id}" aria-label="Menos aceite">−</button><output>🛢 ${l.o?vol(l.o):'—'}</output><button data-a="o+" data-id="${e.id}" aria-label="Más aceite">+</button></div>`:'');
+  const sub=e.dos?`2T automático${l.f?': '+nf(l.f*ML2T*1000,0)+' ml':''}`:e.fuel==='gasoil'?'Gasoil · habitual '+e.hab+' L':'Habitual '+nf(e.hab,1)+' L';
+  return `<div class="row${on?' on':''}${e.desm?'':' pmr'}"><div class="pic">${e.ic}</div><button class="nm" data-a="hab" data-id="${e.id}">${e.n}<small>${sub}</small></button>${ctrl}</div>`;
+}
+let open={desm:true,otras:false};
+function renderEq(){
+  const g=k=>EQ.filter(e=>e.g===k);
+  const acc=(k,t)=>`<div class="eq"><button class="acc" data-acc="${k}" aria-expanded="${open[k]}"><span>${t} (${g(k).length})</span><span class="ar">▾</span></button><div class="rows">${g(k).map(row).join('')}</div></div>`;
+  $('#eqs').innerHTML=acc('desm','Desmalezadoras')+EQ.filter(e=>!e.g).map(e=>`<div class="eq">${row(e)}</div>`).join('')+acc('otras','Otras máquinas');
+  const n=EQ.filter(e=>{const l=L[e.id];return l.f||l.o||l.t}).length;
+  $('#foot').classList.toggle('show',n>0);$('#cnt').textContent=n+(n===1?' equipo con cargas':' equipos con cargas');
+}
+function renderLog(){$('#log').innerHTML=log.length?log.slice().reverse().map(x=>`<div><b>${x.h}</b><span>${x.t}</span></div>`).join(''):'<div>Todavía no hay cargas hoy.</div>'}
+function render(){renderStock();renderEq();renderLog();$('#upd').textContent=now()}
+let tt;
+function toast(m,w){const t=$('#toast');t.textContent=m;t.className='toast on'+(w?' w':'');clearTimeout(tt);tt=setTimeout(()=>t.className='toast'+(w?' w':''),2800)}
+
+$('#eqs').addEventListener('click',ev=>{
+  const a=ev.target.closest('[data-acc]');if(a){open[a.dataset.acc]=!open[a.dataset.acc];renderEq();return}
+  const b=ev.target.closest('[data-a]');if(!b)return;
+  const e=EQ.find(x=>x.id===b.dataset.id),l=L[e.id],act=b.dataset.a;
+  let nf_=l.f,no=l.o,nt=l.t;
+  if(act==='hab')nf_=l.f?0:e.hab,no=l.f?0:l.o,nt=l.f?0:l.t;
+  if(act==='desm')nf_=DESM[(DESM.indexOf(l.f)+1)%3];
+  if(act==='tanza'){const i=TANZA.indexOf(l.t);nt=TANZA[(i<0?0:i+1)%TANZA.length];if(!l.t)nt=1}
+  if(act==='f+')nf_=+(l.f+e.step).toFixed(3);
+  if(act==='f-')nf_=Math.max(0,+(l.f-e.step).toFixed(3));
+  if(act==='o+')no=+(l.o+e.os).toFixed(3);
+  if(act==='o-')no=Math.max(0,+(l.o-e.os).toFixed(3));
+  const miss=fits(e,nf_-l.f,no-l.o);
+  if(miss){toast('No alcanza el stock de '+miss+'. No se puede cargar esa cantidad.',1);return}
+  const c=cons();
+  if(nt>l.t&&S.tanza.v-c.tanza-(nt-l.t)*CARRETEL<0)toast('Ojo: no alcanza la tanza en stock. Avisá a la administración.',1);
+  l.f=nf_;l.o=no;l.t=nt;render();
+});
+$('#save').addEventListener('click',()=>{
+  const it=EQ.filter(e=>{const l=L[e.id];return l.f||l.o||l.t}).map(e=>{const l=L[e.id],p=[];
+    if(l.f)p.push((e.fuel==='gasoil'?'Gasoil ':'Nafta ')+vol(l.f));
+    if(e.dos&&l.f)p.push('2T '+nf(l.f*ML2T*1000,0)+' ml (automático)');
+    if(l.o)p.push(S[e.oil].n+' '+vol(l.o));
+    if(l.t)p.push('Tanza '+nf(l.t,1)+' carga'+(l.t>1?'s':'')+' ('+nf(l.t*CARRETEL,1)+' m)');
+    return {n:e.n,t:p.join(' · ')}});
+  $('#sum').innerHTML=it.map(x=>`<div class="it"><b>${x.n}</b><span>${x.t}</span></div>`).join('')+($('#obs').value.trim()?`<div class="it"><b>Observaciones</b><span></span></div>`:'');
+  if($('#obs').value.trim())$('#sum .it:last-child span').textContent=$('#obs').value.trim();
+  $('#sum').dataset.items=JSON.stringify(it);
+  $('#conf').disabled=false;$('#ov').classList.add('on');$('#conf').focus();
+});
+$('#back').addEventListener('click',()=>$('#ov').classList.remove('on'));
+$('#conf').addEventListener('click',()=>{
+  const b=$('#conf');if(b.disabled)return;b.disabled=true;   /* bloquea el doble toque */
+  const c=cons(),h=now();
+  for(const k in S)S[k].v=Math.max(0,+(S[k].v-c[k]).toFixed(3));
+  for(const x of JSON.parse($('#sum').dataset.items))log.push({h,t:x.n+' · '+x.t});
+  L=blank();$('#obs').value='';$('#ov').classList.remove('on');
+  const msgs=[];
+  for(const k in S){const p=S[k].v/S[k].max*100;
+    if(k==='tanza'){for(const lim of [85,42])if(S.tanza.v<=lim&&!alerted['t'+lim]){alerted['t'+lim]=1;msgs.push('Tanza: quedan '+nf(S.tanza.v,1)+' m')}}
+    else if(p<=25&&!alerted[k]){alerted[k]=1;msgs.push(S[k].n+' bajo el mínimo ('+Math.round(p)+'%)')}}
+  if(msgs.length){$('#alert').innerHTML='⚠️ <b>Aviso enviado por mail y Telegram</b> (una vez por día): '+msgs.join(' · ');$('#alert').classList.add('on')}
+  persist();render();toast('Carga registrada. El stock ya se actualizó.');
+});
+$('#rf').addEventListener('click',()=>{$('#upd').textContent=now();toast('Stock actualizado')});
+$('#reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}load();L=blank();$('#alert').classList.remove('on');render();toast('Demo reiniciada')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').classList.remove('on')});
+render();
+}
+</script>
+</body>
+</html>

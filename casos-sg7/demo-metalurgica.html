@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JH Metalúrgica · Gestión de trabajos · Demo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--steel:#252B31;--steel2:#343C44;--spark:#E8702A;--spark-d:#B9531A;--bg:#EEF0F2;--card:#fff;--line:#D8DDE2;--ink:#1B1F23;--soft:#5D6873;--ok:#2E8B57;--bad:#C93A3A;--warn:#C98A12}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.sg{background:#14181C;color:#B8C1CA;font-size:13px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 16px}
+.sg a{color:#fff;font-weight:600}.sg button{background:none;border:1px solid #4a545e;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 36px)}
+nav{background:var(--steel);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.brand i{width:38px;height:38px;border-radius:10px;background:var(--spark);display:grid;place-items:center;font:800 16px Archivo;font-style:normal;color:#fff}
+.brand b{display:block;font-weight:800;letter-spacing:.02em}.brand span{font-size:12px;color:#9AA5B0}
+nav button{display:flex;align-items:center;gap:10px;border:0;background:none;color:#C9D1D9;text-align:left;border-radius:10px;min-height:44px;padding:0 12px;cursor:pointer;position:relative}
+nav button[aria-current=page]{background:var(--steel2);color:#fff;font-weight:600}
+nav button[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--spark)}
+nav .cnt{margin-left:auto;background:var(--spark);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+main{padding:22px clamp(14px,3vw,32px) 60px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:26px;margin:0;font-weight:800}
+h2{font-size:18px;margin:0 0 10px}
+.btn{border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer;background:var(--spark);color:#fff;display:inline-flex;align-items:center;gap:8px}
+.btn.dark{background:var(--steel)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.wa{background:#1F9D55}.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border-radius:14px;padding:14px;border:1px solid var(--line)}
+.kpi span{font-size:13px;color:var(--soft)}.kpi b{display:block;font:500 24px "IBM Plex Mono";margin-top:4px}
+.kpi.alert b{color:var(--bad)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:#E3E7EB;border-radius:14px;padding:10px;min-height:200px}
+.col h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:4px 4px 10px;display:flex;justify-content:space-between;color:var(--soft)}
+.job{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;border-left:4px solid var(--line);cursor:pointer;width:100%;text-align:left;border-top:0;border-right:0;border-bottom:0;display:block}
+.job b{display:block;font-size:14px}.job small{color:var(--soft);display:block}
+.job.late{border-left-color:var(--bad)}.job.soon{border-left-color:var(--warn)}
+.job .m{font:500 13px "IBM Plex Mono";margin-top:4px}
+.tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 8px;font-weight:600}
+.tag.late{background:#F8DEDE;color:var(--bad)}.tag.soon{background:#F6EBD2;color:#8A5E07}.tag.ok{background:#DCEFE3;color:#1E6B40}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);font-weight:600}
+td.n{text-align:right;font-family:"IBM Plex Mono"}
+.tw{overflow-x:auto}
+input,select,textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff}
+textarea{padding:8px 10px;min-height:60px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.err{border-color:var(--bad)!important}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,calc(100% - 24px));max-height:92vh}
+dialog::backdrop{background:rgba(20,24,28,.6)}
+.dl{padding:20px;display:grid;gap:14px}
+.dl .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px}
+.items .it{display:grid;grid-template-columns:minmax(0,2fr) 70px 110px 36px;gap:8px;margin-bottom:8px}
+.items .it button{border:0;background:none;color:var(--bad);font-size:18px;cursor:pointer}
+.sum{display:flex;justify-content:space-between;font:500 16px "IBM Plex Mono";border-top:1px solid var(--line);padding-top:10px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{font-size:12px;padding:4px 10px;border-radius:999px;background:#E3E7EB;color:var(--soft)}
+.steps span.on{background:var(--steel);color:#fff}.steps span.done{background:#DCEFE3;color:#1E6B40}
+.wa-prev{background:#E7F7EC;border-radius:12px;padding:12px;font-size:14px;white-space:pre-wrap;border:1px solid #BFE6CC}
+.rem{border:1px solid var(--ink);padding:16px;font-size:13px}.rem h3{margin:0 0 6px}
+.hist div{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.toast{visibility:hidden;position:fixed;right:16px;bottom:16px;background:var(--steel);color:#fff;border-radius:12px;padding:12px 16px;transform:translateY(150%);transition:transform .3s;z-index:20}
+.toast.on{visibility:visible;transform:none}
+.hidden{display:none!important}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters input{max-width:280px}
+@media(max-width:860px){.app{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;padding:8px}.brand{display:none}nav button{white-space:nowrap}.kpis{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}.items .it{grid-template-columns:1fr 60px 90px 30px}}
+@media print{body *{visibility:hidden}#remPrint,#remPrint *{visibility:visible}#remPrint{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="sg">Demo con datos ficticios · Sistema hecho por <b>Switch Gestión</b> <a href="https://wa.me/5492284673329?text=Hola%20Flor%2C%20vi%20la%20demo%20de%20la%20metal%C3%BArgica" target="_blank" rel="noopener">Quiero uno así</a> <button id="reset">Reiniciar demo</button></div>
+<div class="app">
+<nav aria-label="Secciones">
+  <div class="brand"><i>JH</i><div><b>JH METALÚRGICA</b><span>Administración</span></div></div>
+  <button data-v="inicio" aria-current="page">🏠 Inicio</button>
+  <button data-v="trabajos">🔧 Trabajos <span class="cnt" id="nT"></span></button>
+  <button data-v="clientes">👥 Clientes</button>
+  <button data-v="cobros">💵 Cobros y saldos</button>
+  <button data-v="remitos">📄 Remitos</button>
+</nav>
+<main id="main"></main>
+</div>
+<dialog id="dlg"><div class="dl" id="dl"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ST=['Presupuestado','Aprobado','En taller','Listo para entregar','Entregado'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $m=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const day=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const fd=s=>s?new Date(s+'T00:00').toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'}):'—';
+const dleft=s=>Math.round((new Date(s+'T00:00')-new Date(day(0)+'T00:00'))/864e5);
+const KEY='sg-demo-jh';
+function seed(){
+  const C=[
+   {id:1,n:'Constructora Del Valle',tel:'2284 501234',loc:'Olavarría',tipo:'Empresa',nota:'Pagan a 30 días'},
+   {id:2,n:'Martín Acosta',tel:'2284 412233',loc:'Olavarría',tipo:'Particular',nota:''},
+   {id:3,n:'Sofía Benítez',tel:'2284 398877',loc:'Sierras Bayas',tipo:'Particular',nota:'Prefiere audio'},
+   {id:4,n:'Agro El Trébol',tel:'2284 455566',loc:'Hinojo',tipo:'Empresa',nota:'Facturar a nombre de la SRL'},
+   {id:5,n:'Hernán Quiroga',tel:'2284 377001',loc:'Olavarría',tipo:'Particular',nota:''},
+   {id:6,n:'Panadería La Espiga',tel:'2284 466120',loc:'Olavarría',tipo:'Comercio',nota:''}];
+  const T=[
+   {id:101,c:1,d:'Baranda escalera 12 m',st:2,ent:day(-2),it:[['Caño estructural 40x40',12,9800],['Mano de obra',1,180000],['Pintura epoxi',1,42000]],pagos:[[day(-15),150000]]},
+   {id:102,c:2,d:'Portón corredizo 3,5 m',st:1,ent:day(6),it:[['Chapa y perfiles',1,310000],['Mano de obra',1,220000],['Motor (lo compra el cliente)',1,0]],pagos:[[day(-3),200000]]},
+   {id:103,c:3,d:'Rejas ventana frente (2)',st:3,ent:day(1),it:[['Hierro macizo 12mm',2,68000],['Mano de obra',2,45000]],pagos:[[day(-10),100000]]},
+   {id:104,c:4,d:'Reparación tolva',st:0,ent:day(10),it:[['Soldadura y refuerzos',1,260000]],pagos:[]},
+   {id:105,c:5,d:'Parrilla con brasero',st:4,ent:day(-6),it:[['Parrilla a medida',1,240000]],pagos:[[day(-20),120000],[day(-6),70000]],rem:142},
+   {id:106,c:6,d:'Estantería reforzada depósito',st:2,ent:day(3),it:[['Ángulo ranurado',8,21000],['Mano de obra',1,90000]],pagos:[[day(-5),80000]]},
+   {id:107,c:1,d:'Escalera caracol',st:0,ent:day(20),it:[['Escalera caracol completa',1,980000]],pagos:[]},
+   {id:108,c:2,d:'Mesa de quincho',st:4,ent:day(-12),it:[['Estructura mesa',1,150000]],pagos:[[day(-12),150000]],rem:141}];
+  return {C,T,nextT:109,nextR:143};
+}
+let D;
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.C){D=d;return}}catch(e){}D=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+load();
+const cli=id=>D.C.find(c=>c.id==id);
+const total=t=>t.it.reduce((s,i)=>s+i[1]*i[2],0);
+const pagado=t=>t.pagos.reduce((s,p)=>s+p[1],0);
+const saldo=t=>total(t)-pagado(t);
+const saldoCli=id=>D.T.filter(t=>t.c==id&&t.st>0).reduce((s,t)=>s+saldo(t),0);
+const urg=t=>t.st>=4?'':dleft(t.ent)<0?'late':dleft(t.ent)<=2?'soon':'';
+const urgTag=t=>{const u=urg(t),n=dleft(t.ent);return u==='late'?`<span class="tag late">Atrasado ${-n} día${n===-1?'':'s'}</span>`:u==='soon'?`<span class="tag soon">${n===0?'Entrega hoy':n===1?'Entrega mañana':'En '+n+' días'}</span>`:''};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+const dlg=$('#dlg');
+const openD=h=>{$('#dl').innerHTML=h;dlg.showModal()};
+
+/* WhatsApp: plantillas */
+function waMsg(kind,t){
+  const c=cli(t.c),nom=c.n.split(' ')[0];
+  if(kind==='pres')return `Hola ${nom}! Te paso el presupuesto de JH Metalúrgica:\n\n${t.d}\n${t.it.filter(i=>i[2]).map(i=>`• ${i[0]} x${i[1]}: ${$m(i[1]*i[2])}`).join('\n')}\n\nTotal: ${$m(total(t))}\nSeña para arrancar: 50%. Entrega estimada: ${fd(t.ent)}.`;
+  if(kind==='listo')return `Hola ${nom}! Tu trabajo "${t.d}" ya está listo para retirar en el taller.${saldo(t)>0?`\nSaldo pendiente: ${$m(saldo(t))}.`:''}\nTe esperamos de lunes a viernes de 8 a 17.`;
+  if(kind==='saldo')return `Hola ${nom}! Te recuerdo que del trabajo "${t.d}" queda un saldo de ${$m(saldo(t))}. Cualquier cosa me avisás. Gracias!`;
+  if(kind==='atraso')return `Hola ${nom}! Te aviso que "${t.d}" se nos demoró un poco. Te confirmo la nueva fecha de entrega a la brevedad. Disculpá las molestias.`;
+}
+function waOpen(kind,t){
+  const c=cli(t.c),msg=waMsg(kind,t);
+  openD(`<div class="top"><h2>Mensaje para ${esc(c.n)}</h2><button class="x" data-close aria-label="Cerrar">×</button></div>
+    <div class="mono" style="font-size:13px;color:var(--soft)">WhatsApp ${esc(c.tel)}</div><div class="wa-prev">${esc(msg)}</div>
+    <p style="margin:0;font-size:13.5px;color:var(--soft)">En el sistema real, este botón abre WhatsApp con el número del cliente y el mensaje ya escrito. Solo tocás enviar.</p>
+    <div><button class="btn wa" data-close>Listo</button></div>`);
+}
+
+/* vistas */
+let view='inicio',q='';
+const V={
+inicio(){
+  const act=D.T.filter(t=>t.st>0&&t.st<4),late=act.filter(t=>urg(t)==='late'),cob=D.T.filter(t=>t.st>0).reduce((s,t)=>s+saldo(t),0),pres=D.T.filter(t=>t.st===0);
+  const sem=act.filter(t=>dleft(t.ent)>=0&&dleft(t.ent)<=7).sort((a,b)=>a.ent<b.ent?-1:1);
+  return `<div class="hd"><h1>Buen día 👋</h1><button class="btn" data-new>+ Nuevo trabajo</button></div>
+  <div class="kpis"><div class="kpi"><span>Trabajos en curso</span><b>${act.length}</b></div><div class="kpi ${late.length?'alert':''}"><span>Atrasados</span><b>${late.length}</b></div><div class="kpi"><span>Por cobrar</span><b>${$m(cob)}</b></div><div class="kpi"><span>Presupuestos sin respuesta</span><b>${pres.length}</b></div></div>
+  ${late.length?`<div class="box" style="border-color:#F0C3C3"><h2>⚠️ Atrasados: avisale al cliente</h2>${late.map(t=>`<div class="hist"><div><span><b>${esc(t.d)}</b> · ${esc(cli(t.c).n)} ${urgTag(t)}</span><span><button class="btn wa sm" data-wa="atraso" data-t="${t.id}">Avisar demora</button> <button class="btn ghost sm" data-open="${t.id}">Ver</button></span></div></div>`).join('')}</div>`:''}
+  <div class="box"><h2>Entregas de los próximos 7 días</h2>${sem.length?`<div class="tw"><table><thead><tr><th>Entrega</th><th>Trabajo</th><th>Cliente</th><th>Estado</th><th></th></tr></thead><tbody>${sem.map(t=>`<tr><td class="mono">${fd(t.ent)}</td><td>${esc(t.d)}</td><td>${esc(cli(t.c).n)}</td><td>${ST[t.st]} ${urgTag(t)}</td><td><button class="btn ghost sm" data-open="${t.id}">Ver</button></td></tr>`).join('')}</tbody></table></div>`:'<p>Nada para esta semana.</p>'}</div>
+  <div class="box"><h2>Presupuestos esperando respuesta</h2>${pres.map(t=>`<div class="hist"><div><span><b>${esc(t.d)}</b> · ${esc(cli(t.c).n)} · <span class="mono">${$m(total(t))}</span></span><span><button class="btn wa sm" data-wa="pres" data-t="${t.id}">Reenviar</button> <button class="btn ghost sm" data-open="${t.id}">Ver</button></span></div></div>`).join('')||'<p>No hay.</p>'}</div>`;
+},
+trabajos(){
+  return `<div class="hd"><h1>Trabajos</h1><button class="btn" data-new>+ Nuevo trabajo</button></div>
+  <div class="cols">${ST.map((s,i)=>{const ts=D.T.filter(t=>t.st===i).sort((a,b)=>a.ent<b.ent?-1:1);return `<div class="col"><h3><span>${s}</span><span>${ts.length}</span></h3>${ts.map(t=>`<button class="job ${urg(t)}" data-open="${t.id}"><b>${esc(t.d)}</b><small>${esc(cli(t.c).n)} · entrega ${fd(t.ent)}</small><div class="m">${$m(total(t))}${t.st>0&&saldo(t)>0?` · debe ${$m(saldo(t))}`:''}</div>${urgTag(t)}</button>`).join('')}</div>`}).join('')}</div>`;
+},
+clientes(){
+  const cs=D.C.filter(c=>!q||(c.n+c.tel+c.loc).toLowerCase().includes(q.toLowerCase()));
+  return `<div class="hd"><h1>Clientes</h1><button class="btn" data-newc>+ Nuevo cliente</button></div>
+  <div class="filters"><input id="q" placeholder="Buscar por nombre, teléfono o localidad" value="${esc(q)}"></div>
+  <div class="box tw"><table><thead><tr><th>Cliente</th><th>WhatsApp</th><th>Localidad</th><th>Trabajos</th><th>Saldo</th><th></th></tr></thead><tbody>
+  ${cs.map(c=>{const n=D.T.filter(t=>t.c===c.id).length,s=saldoCli(c.id);return `<tr><td><b>${esc(c.n)}</b><br><small style="color:var(--soft)">${esc(c.tipo)}${c.nota?' · '+esc(c.nota):''}</small></td><td class="mono">${esc(c.tel)}</td><td>${esc(c.loc)}</td><td>${n}</td><td class="n" style="color:${s>0?'var(--bad)':'var(--ok)'}">${$m(s)}</td><td><button class="btn ghost sm" data-cli="${c.id}">Ficha</button></td></tr>`}).join('')}</tbody></table></div>`;
+},
+cobros(){
+  const deu=D.C.map(c=>({c,s:saldoCli(c.id)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  const pg=D.T.flatMap(t=>t.pagos.map(p=>({t,f:p[0],m:p[1]}))).sort((a,b)=>a.f<b.f?1:-1).slice(0,10);
+  return `<div class="hd"><h1>Cobros y saldos</h1></div>
+  <div class="kpis"><div class="kpi"><span>Total por cobrar</span><b>${$m(deu.reduce((s,x)=>s+x.s,0))}</b></div><div class="kpi"><span>Cobrado últimos 30 días</span><b>${$m(D.T.flatMap(t=>t.pagos).filter(p=>p[0]>=day(-30)).reduce((s,p)=>s+p[1],0))}</b></div><div class="kpi"><span>Clientes con saldo</span><b>${deu.length}</b></div><div class="kpi"><span>Listos sin retirar</span><b>${D.T.filter(t=>t.st===3).length}</b></div></div>
+  <div class="box tw"><h2>Quién debe</h2><table><thead><tr><th>Cliente</th><th>Trabajos con saldo</th><th>Saldo</th><th></th></tr></thead><tbody>${deu.map(x=>{const ts=D.T.filter(t=>t.c===x.c.id&&t.st>0&&saldo(t)>0);return `<tr><td><b>${esc(x.c.n)}</b></td><td>${ts.map(t=>`<button class="btn ghost sm" data-open="${t.id}" style="margin:2px">${esc(t.d)}: ${$m(saldo(t))}</button>`).join('')}</td><td class="n">${$m(x.s)}</td><td><button class="btn wa sm" data-wa="saldo" data-t="${ts[0].id}">Recordar</button></td></tr>`}).join('')||'<tr><td colspan="4">Nadie debe nada 🎉</td></tr>'}</tbody></table></div>
+  <div class="box tw"><h2>Últimos cobros</h2><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Trabajo</th><th>Monto</th></tr></thead><tbody>${pg.map(p=>`<tr><td class="mono">${fd(p.f)}</td><td>${esc(cli(p.t.c).n)}</td><td>${esc(p.t.d)}</td><td class="n">${$m(p.m)}</td></tr>`).join('')}</tbody></table></div>`;
+},
+remitos(){
+  const r=D.T.filter(t=>t.rem).sort((a,b)=>b.rem-a.rem);
+  return `<div class="hd"><h1>Remitos</h1></div><div class="box tw"><table><thead><tr><th>N°</th><th>Fecha entrega</th><th>Cliente</th><th>Trabajo</th><th></th></tr></thead><tbody>${r.map(t=>`<tr><td class="mono">${String(t.rem).padStart(4,'0')}</td><td class="mono">${fd(t.ent)}</td><td>${esc(cli(t.c).n)}</td><td>${esc(t.d)}</td><td><button class="btn ghost sm" data-rem="${t.id}">Ver remito</button></td></tr>`).join('')}</tbody></table></div>`;
+}};
+function render(){
+  $('#main').innerHTML=V[view]();
+  $$('nav [data-v]').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('#nT').textContent=D.T.filter(t=>t.st>0&&t.st<4).length;
+  const qi=$('#q');if(qi){qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}}
+}
+$$('nav [data-v]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;render()}));
+
+/* ficha de trabajo */
+function openJob(id){
+  const t=D.T.find(x=>x.id==id),c=cli(t.c);
+  openD(`<div class="top"><div><h2 style="margin:0">${esc(t.d)}</h2><div style="color:var(--soft);font-size:14px">${esc(c.n)} · <span class="mono">${esc(c.tel)}</span> · entrega ${fd(t.ent)} ${urgTag(t)}</div></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+   <div class="steps">${ST.map((s,i)=>`<span class="${i<t.st?'done':i===t.st?'on':''}">${s}</span>`).join('')}</div>
+   <div class="tw"><table><tbody>${t.it.map(i=>`<tr><td>${esc(i[0])}</td><td class="n">x${i[1]}</td><td class="n">${$m(i[1]*i[2])}</td></tr>`).join('')}</tbody></table></div>
+   <div class="sum"><span>Total</span><span>${$m(total(t))}</span></div>
+   <div class="hist">${t.pagos.map(p=>`<div><span>Pago ${fd(p[0])}</span><span class="mono">${$m(p[1])}</span></div>`).join('')}<div><b>Saldo</b><b class="mono" style="color:${saldo(t)>0?'var(--bad)':'var(--ok)'}">${$m(saldo(t))}</b></div></div>
+   ${saldo(t)>0?`<form id="pf" class="g2" style="align-items:end"><label>Registrar pago<input id="pm" type="number" min="1" inputmode="numeric" placeholder="Monto"></label><button class="btn dark">Guardar pago</button></form>`:''}
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+     ${t.st<4?`<button class="btn" data-adv="${t.id}">Pasar a "${ST[t.st+1]}"</button>`:''}
+     ${t.st===0?`<button class="btn wa" data-wa="pres" data-t="${t.id}">Enviar presupuesto</button>`:''}
+     ${t.st===3?`<button class="btn wa" data-wa="listo" data-t="${t.id}">Avisar que está listo</button>`:''}
+     ${t.st>0&&saldo(t)>0?`<button class="btn ghost" data-wa="saldo" data-t="${t.id}">Recordar saldo</button>`:''}
+     ${t.rem?`<button class="btn ghost" data-rem="${t.id}">Ver remito ${String(t.rem).padStart(4,'0')}</button>`:''}
+   </div>`);
+  const pf=$('#pf');if(pf)pf.onsubmit=e=>{e.preventDefault();const v=+$('#pm').value;if(!(v>0)||v>saldo(t)){$('#pm').classList.add('err');$('#pm').focus();return}t.pagos.push([day(0),v]);save();render();openJob(t.id);toast('Pago registrado')};
+}
+function remito(id){
+  const t=D.T.find(x=>x.id==id),c=cli(t.c);
+  openD(`<div class="top"><h2>Remito</h2><button class="x" data-close aria-label="Cerrar">×</button></div>
+   <div class="rem" id="remPrint"><h3>JH METALÚRGICA · REMITO N° ${String(t.rem).padStart(4,'0')}</h3><div>Fecha: ${fd(t.ent)} · Cliente: ${esc(c.n)} · ${esc(c.loc)}</div><table style="margin:10px 0"><thead><tr><th>Detalle</th><th>Cant.</th></tr></thead><tbody>${t.it.map(i=>`<tr><td>${esc(i[0])}</td><td>${i[1]}</td></tr>`).join('')}</tbody></table><div style="display:flex;justify-content:space-between;margin-top:30px"><span>Firma cliente: ____________</span><span>Aclaración: ____________</span></div><p style="font-size:11px;color:#666;margin:14px 0 0">Documento no válido como factura.</p></div>
+   <div><button class="btn dark" id="prRem">Imprimir</button></div>`);
+  $('#prRem').onclick=()=>print();
+}
+function newJob(){
+  openD(`<div class="top"><h2>Nuevo trabajo / presupuesto</h2><button class="x" data-close aria-label="Cerrar">×</button></div>
+  <form id="nf" style="display:grid;gap:12px" novalidate>
+   <label>Cliente<select id="nc"><option value="">Elegí un cliente</option>${D.C.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join('')}</select></label>
+   <label>Trabajo<input id="nd" placeholder="Ej. Reja para ventana de cocina"></label>
+   <div><div style="font-size:13px;font-weight:600;color:var(--soft);margin-bottom:6px">Ítems (material y mano de obra)</div><div class="items" id="its"></div><button type="button" class="btn ghost sm" id="addIt">+ Agregar ítem</button></div>
+   <div class="sum"><span>Total</span><span id="nt">$0</span></div>
+   <div class="g2"><label>Entrega comprometida<input id="ne" type="date" value="${day(7)}"></label><label>Seña cobrada (opcional)<input id="ns" type="number" min="0" inputmode="numeric" placeholder="0"></label></div>
+   <button class="btn">Guardar como presupuesto</button></form>`);
+  const addIt=(a='',b=1,c='')=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<input placeholder="Detalle" value="${esc(a)}" aria-label="Detalle"><input type="number" min="1" value="${b}" aria-label="Cantidad"><input type="number" min="0" placeholder="Precio" value="${c}" aria-label="Precio unitario"><button type="button" aria-label="Quitar">×</button>`;$('#its').appendChild(d);calc()};
+  const read=()=>[...$$('#its .it')].map(r=>{const i=r.querySelectorAll('input');return [i[0].value.trim(),+i[1].value||0,+i[2].value||0]});
+  const calc=()=>{$('#nt').textContent=$m(read().reduce((s,i)=>s+i[1]*i[2],0))};
+  addIt('Materiales');addIt('Mano de obra');
+  $('#addIt').onclick=()=>addIt();
+  $('#its').addEventListener('input',calc);
+  $('#its').addEventListener('click',e=>{if(e.target.matches('button')&&$$('#its .it').length>1){e.target.parentElement.remove();calc()}});
+  $('#nf').onsubmit=e=>{e.preventDefault();$$('#nf .err').forEach(x=>x.classList.remove('err'));
+    const it=read().filter(i=>i[0]&&i[1]>0);
+    const bad=!$('#nc').value?$('#nc'):!$('#nd').value.trim()?$('#nd'):!it.length||!it.some(i=>i[2]>0)?$('#its input'):!$('#ne').value?$('#ne'):null;
+    if(bad){bad.classList.add('err');bad.focus();return}
+    const s=+$('#ns').value||0,t={id:D.nextT++,c:+$('#nc').value,d:$('#nd').value.trim(),st:s>0?1:0,ent:$('#ne').value,it,pagos:s>0?[[day(0),s]]:[]};
+    D.T.push(t);save();render();toast(s>0?'Trabajo aprobado con seña':'Presupuesto guardado');openJob(t.id)};
+}
+function newCli(){
+  openD(`<div class="top"><h2>Nuevo cliente</h2><button class="x" data-close aria-label="Cerrar">×</button></div>
+  <form id="cf" style="display:grid;gap:12px" novalidate><label>Nombre o razón social<input id="cn"></label><div class="g2"><label>WhatsApp<input id="ct" type="tel" inputmode="tel" placeholder="2284 000000"></label><label>Localidad<input id="cl" value="Olavarría"></label></div>
+  <div class="g2"><label>Tipo<select id="cy"><option>Particular</option><option>Empresa</option><option>Comercio</option></select></label><label>Nota interna<input id="co" placeholder="Ej. paga a 30 días"></label></div><button class="btn">Guardar cliente</button></form>`);
+  $('#cf').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),tel=$('#ct').value.trim();
+    if(!n){$('#cn').classList.add('err');$('#cn').focus();return}
+    if(tel.replace(/\D/g,'').length<8){$('#ct').classList.add('err');$('#ct').focus();return}
+    if(D.C.some(c=>c.n.toLowerCase()===n.toLowerCase())){$('#cn').classList.add('err');toast('Ya existe un cliente con ese nombre');return}
+    D.C.push({id:Math.max(...D.C.map(c=>c.id))+1,n,tel,loc:$('#cl').value.trim(),tipo:$('#cy').value,nota:$('#co').value.trim()});save();dlg.close();view='clientes';render();toast('Cliente guardado')};
+}
+function cliFicha(id){
+  const c=cli(id),ts=D.T.filter(t=>t.c===c.id);
+  openD(`<div class="top"><div><h2 style="margin:0">${esc(c.n)}</h2><div class="mono" style="color:var(--soft)">${esc(c.tel)} · ${esc(c.loc)}</div></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+  ${c.nota?`<div class="wa-prev" style="background:#F6EBD2;border-color:#E9D3A4">📌 ${esc(c.nota)}</div>`:''}
+  <div class="tw"><table><thead><tr><th>Trabajo</th><th>Estado</th><th>Saldo</th><th></th></tr></thead><tbody>${ts.map(t=>`<tr><td>${esc(t.d)}</td><td>${ST[t.st]}</td><td class="n">${t.st>0?$m(saldo(t)):'—'}</td><td><button class="btn ghost sm" data-open="${t.id}">Ver</button></td></tr>`).join('')||'<tr><td colspan="4">Sin trabajos todavía</td></tr>'}</tbody></table></div>
+  <div class="sum"><span>Saldo total</span><span>${$m(saldoCli(c.id))}</span></div>`);
+}
+
+document.addEventListener('click',e=>{
+  const g=k=>e.target.closest('['+k+']');let b;
+  if(b=g('data-close')){dlg.close();return}
+  if(b=g('data-open')){openJob(b.dataset.open);return}
+  if(b=g('data-wa')){waOpen(b.dataset.wa,D.T.find(t=>t.id==b.dataset.t));return}
+  if(b=g('data-rem')){remito(b.dataset.rem);return}
+  if(b=g('data-cli')){cliFicha(+b.dataset.cli);return}
+  if(g('data-new')){newJob();return}
+  if(g('data-newc')){newCli();return}
+  if(b=g('data-adv')){const t=D.T.find(x=>x.id==b.dataset.adv);t.st++;
+    if(t.st===4){t.rem=D.nextR++;t.ent=day(0);toast('Entregado · remito '+String(t.rem).padStart(4,'0')+' generado')}else toast('Ahora está en "'+ST[t.st]+'"');
+    save();render();openJob(t.id);return}
+});
+$('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}load();view='inicio';render();toast('Demo reiniciada')};
+render();
+}
+</script>
+</body>
+</html>
