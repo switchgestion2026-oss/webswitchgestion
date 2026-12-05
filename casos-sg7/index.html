@@ -86,9 +86,10 @@ html.fine .cur{display:block}
 .hzhead{padding:0 max(5vw,16px);display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
 .hzhead h2{font-size:clamp(34px,5vw,64px)}
 .track{display:flex;gap:clamp(16px,2.5vw,32px);padding:0 max(5vw,16px);width:max-content;perspective:1400px}
-.pane{width:min(78vw,980px);height:min(62vh,560px);background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden;position:relative;transform-style:preserve-3d;will-change:transform}
+.pane{width:min(78vw,980px);height:auto;min-height:min(62vh,560px);background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden;position:relative;transform-style:preserve-3d;will-change:transform}
 .pane::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--x,50%) var(--y,0%),rgba(197,138,43,.12),transparent 40%);opacity:0;transition:opacity .3s}
 .pane:hover::after{opacity:1}
+@media(max-height:820px) and (min-width:761px){.idx{font-size:56px}.pane .txt{gap:10px;padding:24px}.pane h3{font-size:30px}.pane p{font-size:14px}.hzhead{margin-bottom:16px}}
 .pane .txt{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .idx{font:700 clamp(56px,8vw,110px)/.8 "Barlow Condensed";color:transparent;-webkit-text-stroke:1.5px #4A3B30}
 .pane h3{font-size:clamp(26px,3vw,40px);margin-bottom:12px}.pane p{margin:0 0 8px;color:#CDBFA9;font-size:15px}.pane p b{color:var(--ink);font-weight:600}
@@ -180,7 +181,7 @@ html.fine .cur{display:block}
 </style>
 <section class="band nums" data-tint="#ffffff"><div class="wrap">
   <div class="num"><strong data-n="8">8</strong><span>sistemas de gestión a medida</span></div>
-  <div class="num"><strong data-n="12">12</strong><span>webs institucionales a medida</span></div>
+  <div class="num"><strong data-n="14">14</strong><span>webs institucionales a medida</span></div>
   <div class="num"><strong data-n="10" data-p="+">+10</strong><span>años gestionando mi propio negocio</span></div>
 </div></section>
 
@@ -227,6 +228,8 @@ const fine=matchMedia('(pointer: fine)').matches;
 const mobile=innerWidth<760;
 let lenis=null;
 
+/* orden de casos: JH Metalúrgica al final */
+{const tr=$('#track');tr.appendChild(tr.querySelector('.pane'));tr.querySelectorAll('.idx').forEach((e,i)=>e.textContent=String(i+1).padStart(2,'0'))}
 /* contenido generado */
 $('#parcels').innerHTML=Array.from({length:60},(_,i)=>`<i class="${i%7==0?'b':i%3==0?'a':''}"></i>`).join('');
 const stack=['Google Sheets','Apps Script','Node.js','PostgreSQL','HTML','AppSheet','WhatsApp','GitHub Pages'];
@@ -236,6 +239,7 @@ say.innerHTML=say.innerHTML.replace(/(<span class="m">[^<]+<\/span>)|([^\s<]+)/g
 
 /* ---------- Webs: navegador central + lista ---------- */
 const sites=[
+ ['Jalenska','https://abogadajalenska.com/','Abogada · web + Google Ads'],
  ['Estudio Jurídico Cejas','https://estudiojuridicocejas.com.ar/','Web institucional'],
  ['Vanina Giorgetti','https://vaninagiorgettiabogada.com.ar/','Abogada · web institucional'],
  ['Estudio Jurídico Sarrio','https://estudiojuridicosarrio.com.ar/','Web institucional'],
@@ -243,11 +247,12 @@ const sites=[
  ['Leites y Asociados','https://estudiojuridicoleitesyasoc.com.ar/','Estudio jurídico · web institucional'],
  ['Mariela Vignola','https://abogadamarielavignola.com.ar/','Abogada · web institucional'],
  ['Lembeye y Asociados','https://lembeyeyasociados.com.ar/','Estudio jurídico · web institucional'],
- ['Jalenska','https://abogadajalenska.com/','Abogada · web + Google Ads'],
  ['Sileo Legal','https://sileolegalestudiojuridico.com.ar/','Estudio jurídico · web institucional'],
  ['Multas Chau','https://multaschau.com.ar/','Web de servicios'],
  ['Estudio Jurídico JVS','https://estudiojuridicojvs.com.ar/','Web institucional'],
- ['Mila & Co','https://www.milayco.com.ar/','Gastronomía · web del negocio']
+ ['Mila & Co','https://www.milayco.com.ar/','Gastronomía · web del negocio'],
+ ['Estudio Arias Figueroa','https://estudioariasfigueroa.com.ar/','Estudio jurídico · web institucional'],
+ ['Lebrero Propiedades','https://lebreropropiedades.com.ar/','Inmobiliaria · web institucional']
 ];
 const live=!/claude|anthropic|usercontent/.test(location.hostname);
 if(live)$('#lnote').remove();
